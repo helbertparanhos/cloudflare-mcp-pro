@@ -13,7 +13,7 @@ import { CloudflareClient } from "./client.js";
 import { tools, buildHandlers } from "./tools/index.js";
 
 const server = new Server(
-  { name: "cloudflare-mcp-pro", version: "1.1.0" },
+  { name: "cloudflare-mcp-pro", version: "1.1.1" },
   { capabilities: { tools: {} } }
 );
 
@@ -46,7 +46,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     if (error instanceof z.ZodError) {
       throw new McpError(
         ErrorCode.InvalidParams,
-        `Invalid arguments for ${name}: ${error.errors
+        `Invalid arguments for ${name}: ${error.issues
           .map((e) => `${e.path.join(".")} ${e.message}`)
           .join("; ")}`
       );

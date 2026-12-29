@@ -2,7 +2,7 @@
 
 **Data:** 2026-06-22
 **Ambiente:** Node 22 · Windows 11 · stdio (`node dist/index.js`)
-**Conta de teste:** Stratacademy.ai@gmail.com (zonas `stratacademy.com.br`, `aispace.com.br`)
+**Conta de teste:** conta própria com 2 zonas
 **Método:** handshake MCP JSON-RPC real (`initialize` → `tools/list` → `tools/call`) contra a API ao vivo da Cloudflare.
 
 ## Automated suite

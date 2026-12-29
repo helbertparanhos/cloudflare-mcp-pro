@@ -4,6 +4,16 @@ All notable changes to this project are documented here. Format based on
 [Keep a Changelog](https://keepachangelog.com/); this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-29
+
+### Security
+- Zod 3 → 4 (`4.6.7`) to close GHSA-mrhx-c7xc-m3w5 (high; fixed only in zod >= 4.6.6), and runtime
+  dependencies updated to patched versions. `npm audit` reports 0 vulnerabilities. Tool names, fields and
+  required parameters are unchanged; only the wording of validation errors differs.
+
+### Changed
+- Author, links and badges now point to Helbert Paranhos (helbertparanhos.com.br, YouTube @helbertparanhos).
+
 ## [1.1.0] - 2026-06-22
 
 ### Added

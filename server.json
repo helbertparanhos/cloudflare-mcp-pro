@@ -3,7 +3,7 @@
   "name": "io.github.helbertparanhos/cloudflare-mcp-pro",
   "description": "Cloudflare MCP: DNS, Zones, Workers, KV, R2, D1, Pages, WAF, SSL, Email, AI via REST API v4",
   "title": "Cloudflare MCP Pro",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "repository": {
     "url": "https://github.com/helbertparanhos/cloudflare-mcp-pro",
     "source": "github"
@@ -13,7 +13,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "cloudflare-mcp-pro",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {
