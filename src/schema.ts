@@ -11,7 +11,7 @@ export function zodToJsonSchema(schema: z.ZodTypeAny): Record<string, any> {
 
 function convert(schema: z.ZodTypeAny): Record<string, any> {
   const def = (schema as any)._def;
-  const description = def.description as string | undefined;
+  const description = schema.description;
   let out: Record<string, any>;
 
   if (schema instanceof z.ZodObject) {
@@ -34,14 +34,14 @@ function convert(schema: z.ZodTypeAny): Record<string, any> {
   } else if (schema instanceof z.ZodNull) {
     out = { type: "null" };
   } else if (schema instanceof z.ZodEnum) {
-    out = { type: "string", enum: def.values };
+    out = { type: "string", enum: schema.options };
   } else if (schema instanceof z.ZodLiteral) {
-    const v = def.value;
+    const v = [...schema.values][0];
     const t =
       typeof v === "number" ? "number" : typeof v === "boolean" ? "boolean" : "string";
     out = { type: t, const: v };
   } else if (schema instanceof z.ZodArray) {
-    out = { type: "array", items: convert(def.type) };
+    out = { type: "array", items: convert(schema.element as z.ZodTypeAny) };
   } else if (schema instanceof z.ZodRecord) {
     // Open-ended object map; z.any() value type yields {} (any value allowed).
     out = { type: "object", additionalProperties: convert(def.valueType) };
@@ -57,7 +57,7 @@ function convert(schema: z.ZodTypeAny): Record<string, any> {
   } else {
     // Unknown Zod type: emit a permissive schema but warn so it isn't silent.
     console.error(
-      `[schema] unhandled Zod type "${def.typeName ?? "unknown"}" — emitting {} (no validation hint)`
+      `[schema] unhandled Zod type "${def.type ?? "unknown"}" — emitting {} (no validation hint)`
     );
     out = {};
   }

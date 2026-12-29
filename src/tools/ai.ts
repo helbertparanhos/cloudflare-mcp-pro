@@ -33,7 +33,7 @@ export const runAiSchema = z.object({
     )
     .describe("Model id, e.g. @cf/meta/llama-3.1-8b-instruct or @cf/baai/bge-base-en-v1.5."),
   input: z
-    .record(z.any())
+    .record(z.string(), z.any())
     .describe(
       "Model inputs as a JSON object. For text generation use { prompt } or { messages: [...] }; for embeddings use { text }."
     ),
